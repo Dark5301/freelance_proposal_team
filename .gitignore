@@ -1,0 +1,48 @@
+# ==========================================
+# Virtual Environments & Dependencies
+# ==========================================
+.venv/
+venv/
+env/
+# Note: We DO NOT ignore requirements.txt or uv.lock. 
+# Those are architectural blueprints and must be committed.
+
+# ==========================================
+# Security & Credentials (CRITICAL)
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+
+# ==========================================
+# Python Bytecode & Cache
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# ==========================================
+# IDEs & Editor Configuration
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# ==========================================
+# Logs & Local Databases
+# ==========================================
+*.log
+*.sqlite3
+*.db
