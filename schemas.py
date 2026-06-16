@@ -23,7 +23,7 @@ class PricingDetails(BaseModel):
         # Allow small tolerance for decimal precision variances 
         if abs(self.total_amount - expected_total) > Decimal("0.01"):
             raise ValueError(
-                f"Total amount ({self.total_amount}) does not match"
+                f"Total amount ({self.total_amount}) does not match "
                 f"base amount ({self.base_amount}) + taxes ({tax_sum})"
             )
         return self
@@ -34,13 +34,13 @@ class Milestone(BaseModel):
     title: str = Field(..., min_length=3, description="Phase title (e.g., Database Schema Design)")
     description: str = Field(..., description="Scope details for this milestone")
     duration_weeks: Decimal = Field(..., gt=0, description="Estimated effort in weeks")
-    deliverables: List[str] = Field(..., min_items=1, description="Clear, verifiable artifacts delivered")
+    deliverables: List[str] = Field(..., min_length=1, description="Clear, verifiable artifacts delivered")
     cost_allocation: Decimal = Field(..., ge=0, description="Amount allocated to this milestone phase")
 
 class ClientRequirements(BaseModel):
     """Output from Requirements Analyst."""
     raw_inquiry: str = Field(..., description="The original client inquiry text")
-    core_scope: List[str] = Field(..., min_items=1, description="Extracted core scope of work")
+    core_scope: List[str] = Field(..., min_length=1, description="Extracted core scope of work")
     out_of_scope: List[str] = Field(default_factory=list, description="Explicitly excluded features")
     timeline_constraints: str = Field(..., description="Extracted or assumed client timeline boundaries")
     target_budget: Optional[Decimal] = Field(None, ge=0, description="Extracted target budget if provided")
@@ -49,7 +49,7 @@ class TechnicalPlan(BaseModel):
     """Output from Technical Architect."""
     recommended_stack: List[str] = Field(..., description="Underlying languages, frameworks, and databases")
     architecture_style: str = Field(..., description="Monolithic, microservices, serverless, etc.")
-    milestones: List[Milestone] = Field(..., min_items=1, description="Development phase breakdowns")
+    milestones: List[Milestone] = Field(..., min_length=1, description="Development phase breakdowns")
     technical_assumptions: List[str] = Field(..., description="Implicit architectural assumptions made")
 
 class Proposal(BaseModel):
