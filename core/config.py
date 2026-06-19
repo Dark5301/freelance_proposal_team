@@ -34,7 +34,7 @@ class AppSettings(BaseSettings):
     max_retries: int = Field(3, alias="MAX_RETRIES")
 
 # Instantiate settings as a singleton
-settings = AppSettings()
+settings = AppSettings() # pyright: ignore[reportCallIssue]
 
 def get_llm_client() -> AsyncOpenAI:
     """
