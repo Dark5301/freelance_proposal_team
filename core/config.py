@@ -5,6 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from openai import AsyncOpenAI
 from tavily import AsyncTavilyClient
 
+logfire.configure()
+
 class AppSettings(BaseSettings):
     """
     Type-safe configuration loader.
