@@ -5,7 +5,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from openai import AsyncOpenAI
 from tavily import AsyncTavilyClient
 
-logfire.configure()
+logfire.configure(
+    service_name="freelance_proposal_team",
+    send_to_logfire=True  # Will automatically fall back to console if token is missing
+)
 
 class AppSettings(BaseSettings):
     """
@@ -26,17 +29,17 @@ class AppSettings(BaseSettings):
     tavily_api_key: str = Field(..., alias="TAVILY_API_KEY")
 
     # Target models for individual agent personas
-    analyst_model: str = Field("gpt-4o-mini", alias="ANALYST_MODEL")
-    architect_model: str = Field("claude-sonnet-4", alias="ARCHITECT_MODEL")
-    writer_model: str = Field("gpt-4o-mini", alias="WRITER_MODEL")
-    reviewer_model: str = Field("gpt-4o", alias="REVIEWER_MODEL")
+    analyst_model: str = Field("openai/gpt-4o-mini", alias="ANALYST_MODEL")
+    architect_model: str = Field("anthropic/claude-sonnet-4", alias="ARCHITECT_MODEL")
+    writer_model: str = Field("openai/gpt-4o-mini", alias="WRITER_MODEL")
+    reviewer_model: str = Field("openai/gpt-4o", alias="REVIEWER_MODEL")
 
     # Global connection settings
     request_timeout_seconds: float = Field(60.0, alias="REQUEST_TIMEOUT_SECONDS")
     max_retries: int = Field(3, alias="MAX_RETRIES")
 
 # Instantiate settings as a singleton
-settings = AppSettings() # pyright: ignore[reportCallIssue]
+settings = AppSettings() # type: ignore
 
 def get_llm_client() -> AsyncOpenAI:
     """
