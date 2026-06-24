@@ -30,7 +30,7 @@ class AppSettings(BaseSettings):
 
     # Target models for individual agent personas
     analyst_model: str = Field("openai/gpt-4o-mini", alias="ANALYST_MODEL")
-    architect_model: str = Field("anthropic/claude-sonnet-4", alias="ARCHITECT_MODEL")
+    architect_model: str = Field("openai/gpt-4o", alias="ARCHITECT_MODEL")
     writer_model: str = Field("openai/gpt-4o-mini", alias="WRITER_MODEL")
     reviewer_model: str = Field("openai/gpt-4o", alias="REVIEWER_MODEL")
 
