@@ -59,12 +59,26 @@ class Proposal(BaseModel):
     pricing: PricingDetails = Field(..., description="Complete commercial terms and breakdown")
     payment_terms: str = Field(..., description="SLA, billing milestone, and deposit requirements")
 
+class ProjectRisk(BaseModel):
+    """A tightly bound risk and its specific mitigation."""
+    description: str = Field(..., description="The technical, timeline, or financial risk.")
+    mitigation: str = Field(..., description="The direct mitigation step for THIS specific risk.")
+
 class RiskAssessment(BaseModel):
     """Output from Risk Reviewer."""
-    identified_risks: List[str] = Field(..., description="List of technical, timeline, or financial risks")
-    mitigation_strategies: List[str] = Field(..., description="Corresponding mitigation steps for each risk")
-    approved: bool = Field(..., description="Whether the proposal passes risk and compliance checks")
-    rejection_reason: Optional[str] = Field(None, description="Detailed critique if approved is False")
+    risks: List[ProjectRisk] = Field(..., description="List of identified project risks and their mitigations.")
+    approved: bool = Field(..., description="Whether the proposal passes risk checks.")
+    rejection_reason: Optional[str] = Field(None, description="Detailed critique if approved is False.")
+
+    @model_validator(mode='after')
+    def validate_approval_logic(self) -> 'RiskAssessment':
+        if not self.approved and not self.rejection_reason:
+            raise ValueError("Fatal Schema Error: A rejection_reason must be provided if approved is False.")
+        
+        if self.approved and self.rejection_reason:
+            self.rejection_reason = None
+
+        return self
 
 class FinalProposal(BaseModel):
     """Consolidated orchestration artifact outputted to client."""
