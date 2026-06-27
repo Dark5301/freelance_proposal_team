@@ -1,5 +1,5 @@
 from decimal import Decimal
-from typing import List, Optional
+from typing import List, Optional, Literal
 from pydantic import BaseModel, Field, model_validator
 
 class TaxLineItem(BaseModel):
@@ -69,14 +69,24 @@ class RiskAssessment(BaseModel):
     risks: List[ProjectRisk] = Field(..., description="List of identified project risks and their mitigations.")
     approved: bool = Field(..., description="Whether the proposal passes risk checks.")
     rejection_reason: Optional[str] = Field(None, description="Detailed critique if approved is False.")
+    rejection_target: Optional[Literal["architect", "writer", "both"]] = Field(None, description="If rejected, explicitly targets which agent(s) must revise their output.")
 
     @model_validator(mode='after')
     def validate_approval_logic(self) -> 'RiskAssessment':
-        if not self.approved and not self.rejection_reason:
-            raise ValueError("Fatal Schema Error: A rejection_reason must be provided if approved is False.")
-        
-        if self.approved and self.rejection_reason:
-            self.rejection_reason = None
+        """
+        Enforces absolute state consistency between approval status, reasons, and routing targets.
+        """
+        if not self.approved:
+            if not self.rejection_reason:
+                raise ValueError("Fatal Schema Error: A rejection_reason must be provided if approved is False.")
+            if not self.rejection_target:
+                raise ValueError("Fatal Schema Error: A rejection_target must be provided if approved is False.")
+            
+        if self.approved:
+            if self.rejection_reason is not None:
+                self.rejection_reason = None
+            if self.rejection_target is not None:
+                self.rejection_target = None
 
         return self
 
