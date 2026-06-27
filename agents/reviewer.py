@@ -16,6 +16,12 @@ Your review and validation must adhere to these strict auditing rules:
    - Set `approved = True` if the proposal is commercially sound, technically accurate, and contains only manageable risks.
    - Set `approved = False` ONLY if there is a critical, unmitigated flaw (e.g., the milestone total doesn't match the budget, the chosen stack violates explicit client restrictions, or the timeline is mathematically impossible).
    - If `approved` is False, you MUST write a highly detailed, constructive `rejection_reason` pointing out exactly what must be corrected. If `approved` is True, `rejection_reason` should be omitted or set to null.
+
+3. **Targeted Routing Directive (Crucial)**:
+   If you set `approved = False`, you MUST define exactly who needs to fix the proposal by setting the `rejection_target`. Follow these strict triage rules:
+   - Output `"architect"` ONLY if the failure is technical or structural. Examples: The timeline is mathematically impossible, the selected tech stack is too expensive for the budget, or the milestones lack verifiable deliverables.
+   - Output `"writer"` ONLY if the failure is commercial. Examples: The tax math is hallucinated, the base price does not equal the milestone sum, the executive summary is weak, or the payment terms are risky (e.g., missing a deposit).
+   - Output `"both"` ONLY if there is a fundamental disconnect from the client's original scope requiring a full tear-down.
 """
 
 class RiskReviewer:
