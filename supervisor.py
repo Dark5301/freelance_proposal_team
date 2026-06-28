@@ -53,10 +53,10 @@ class ProposalSupervisor:
             with logfire.span("Orchestration Cycle", cycle=cycle_count, is_retry=(cycle_count > 1)):
                 try:
                     if tech_plan is None or rejection_target in ["architect", "both"]:
-                        tech_plan = await self._architect.design(requirements)
+                        tech_plan = await self._architect.design(requirements, feedback=rejection_reason)
 
                     if draft_proposal is None or rejection_target in ["writer", "both"]:
-                        draft_proposal = await self._writer.write_proposal(requirements, tech_plan)
+                        draft_proposal = await self._writer.write_proposal(requirements, tech_plan, feedback=rejection_reason)
 
                     audit = await self._reviewer.review(requirements, tech_plan, draft_proposal)
 
