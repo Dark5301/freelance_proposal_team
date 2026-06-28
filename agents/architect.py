@@ -51,6 +51,14 @@ class TechnicalArchitect:
             f"{requirements.model_dump_json(indent=2)}"
         )
 
+        if feedback:
+            user_prompt_content += (
+                f"\n\n--- CRITICAL REVISION REQUIRED ---\n"
+                f"Your previous submission was rejected by the Risk Auditor for the following reason:\n"
+                f"\"{feedback}\"\n"
+                f"You MUST adjust your output to resolve this specific issue."
+            )
+
         try:
             with logfire.span("Architect Design API Network Call"):
                 response = await self._client.beta.chat.completions.parse(
