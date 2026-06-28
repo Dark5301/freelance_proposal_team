@@ -1,6 +1,7 @@
 import logfire
 from core.config import get_llm_client, get_agent_model
 from core.schemas import ClientRequirements, TechnicalPlan
+from typing import Optional
 
 SYSTEM_PROMPT = """You are an elite Lead Software Architect specializing in freelance project scoping, technical design, and cost estimation.
 Your objective is to ingest a structured `ClientRequirements` document and output a comprehensive, highly realistic `TechnicalPlan`.
@@ -29,7 +30,7 @@ class TechnicalArchitect:
         self._client = get_llm_client()
         self._model = get_agent_model("architect")
 
-    async def design(self, requirements: ClientRequirements) -> TechnicalPlan:
+    async def design(self, requirements: ClientRequirements, feedback: Optional[str] = None) -> TechnicalPlan:
         """
         Receives a validated Client Requirements object, compiles the system and user prompts, dispatches an async request to the OpenAI-compatible gateway, and parses the response into the TechnicalPlan Pydantic model.
         """
