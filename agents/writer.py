@@ -78,6 +78,14 @@ class ProposalWriter:
         Do not attempt to add up the milestones yourself. Do not recalculate the total.
         """
 
+        if feedback:
+            user_prompt_content += (
+                f"\n\n--- CRITICAL REVISION REQUIRED ---\n"
+                f"Your previous submission was rejected by the Risk Auditor for the following reason:\n"
+                f"\"{feedback}\"\n"
+                f"You MUST adjust your output to resolve this specific issue."
+            )
+
         try:
             with logfire.span("Writer Proposal API Network Cal."):
                 response = await self._client.beta.chat.completions.parse(
