@@ -6,7 +6,14 @@ from agents.writer import ProposalWriter
 from agents.reviewer import RiskReviewer
 from core.schemas import FinalProposal, ClientRequirements, TechnicalPlan, Proposal, RiskAssessment
 
-class MaxAuditCyclesExceededErrors(Exception):
+class OrchestrationError(Exception):
+    """
+    Raised when the multi-agent proposal pipeline fails.
+    Wraps underlying agent or network exceptions.
+    """
+    pass
+
+class MaxAuditCyclesExceededError(Exception):
     """
     Raised when the supervisor exceeds the maximum allowed review feedback loops.
     """
@@ -66,5 +73,26 @@ class ProposalSupervisor:
                         rejection_target = audit.rejection_target
                         rejection_reason = audit.rejection_reason
                 except Exception as e:
-                    logfire.error("Cycle failed", cycle=cycle_count, error=str(e))
-                    raise
+                    logfire.error("Orchestration cycle failed", cycle=cycle_count, error=str(e))
+                    raise OrchestrationError(
+                        f"Proposal generation failed on cycle {cycle_count}."
+                        f"Underlying cause: {str(e)}"
+                    ) from e
+                
+        if not tech_plan or not draft_proposal or not audit:
+            raise OrchestrationError("Critical state failure: Pipeline exited without generating artifacts.")
+        
+        if not audit.approved:
+            error_msg = (
+                f"Pipeline aborted: Exceeded {self._max_review_cycles} cycles."
+                f"Last Rejection: {audit.rejection_reason}"
+            )
+            logfire.error(error_msg)
+            raise MaxAuditCyclesExceededError(error_msg)
+        
+        return FinalProposal(
+            requirements=requirements,
+            technical_plan=tech_plan,
+            commercial_proposal=draft_proposal,
+            risk_assessment=audit
+        )
