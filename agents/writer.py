@@ -1,6 +1,6 @@
 import logfire
 from decimal import Decimal
-from typing import List
+from typing import List, Optional
 from core.config import get_llm_client, get_agent_model
 from core.schemas import ClientRequirements, TechnicalPlan, Proposal, Milestone
 
@@ -48,7 +48,7 @@ class ProposalWriter:
             total += single_milestone.cost_allocation
         return total
     
-    async def write_proposal(self, requirements: ClientRequirements, tech_plan: TechnicalPlan) -> Proposal:
+    async def write_proposal(self, requirements: ClientRequirements, tech_plan: TechnicalPlan, feedback: Optional[str] = None) -> Proposal:
         """
         Synthesises requirements and tech plan, executes the structured LLM completion request, and outputs a fully populated Proposal model.
         """
