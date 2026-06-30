@@ -17,15 +17,17 @@ class PricingDetails(BaseModel):
 
     @model_validator(mode="after")
     def validate_total(self) -> "PricingDetails":
-        """Ensures total matches base amount + sum of tax line items."""
+        """
+        Ensures total mathematically matches base amount + sum of tax line items.
+        Auto-heals LLM math hallucinations silently.
+        """
         tax_sum = sum(item.calculated_amount for item in self.taxes)
         expected_total = self.base_amount + tax_sum
-        # Allow small tolerance for decimal precision variances 
+        
+        # SELF-HEALING: If the LLM hallucinates the addition, Python overwrites it.
         if abs(self.total_amount - expected_total) > Decimal("0.01"):
-            raise ValueError(
-                f"Total amount ({self.total_amount}) does not match "
-                f"base amount ({self.base_amount}) + taxes ({tax_sum})"
-            )
+            self.total_amount = expected_total
+            
         return self
     
 class Milestone(BaseModel):
