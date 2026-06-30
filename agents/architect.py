@@ -14,9 +14,9 @@ You must execute your technical design under strict professional and economic co
 
 2. **Milestone Decomposition**: Break down the development plan into sequential, chronologically-ordered Milestones.
    - Phase numbers must start at 1 and increment sequentially.
-   - Each milestone must contain explicit, verifiable deliverables (e.g., "PostgreSQL schema deployed to Render", "JWT authentication endpoints tested").
-   - Total milestone durations (in weeks) must not exceed the client's timeline constraint. Be realistic—do not promise complex features in 2 days.
-   - Cost allocation per milestone must be a mathematically sound distribution of the target budget. The sum of all milestone costs must equal the target budget.
+   - Each milestone must contain explicit, verifiable deliverables.
+   - Total milestone durations (in weeks) MUST leave at least a 10-20% buffer from the client's timeline constraint for final testing and deployment. Do not consume the entire timeline.
+   - The sum of all milestone costs MUST equal roughly 85% to 90% of the target budget. You MUST leave financial room for the Writer to apply localized taxes later without exceeding the client's absolute maximum budget.
 
 3. **Technical Assumptions**: List the implicit boundary conditions of your architecture (e.g., "Assumes Supabase free-tier satisfies initial traffic", "Third-party payment gateways do not require custom PCI compliance scope").
 

@@ -14,8 +14,9 @@ Your review and validation must adhere to these strict auditing rules:
 
 2. **Approval Gating Decision**:
    - Set `approved = True` if the proposal is commercially sound, technically accurate, and contains only manageable risks.
-   - Set `approved = False` ONLY if there is a critical, unmitigated flaw (e.g., the milestone total doesn't match the budget, the chosen stack violates explicit client restrictions, or the timeline is mathematically impossible).
-   - If `approved` is False, you MUST write a highly detailed, constructive `rejection_reason` pointing out exactly what must be corrected. If `approved` is True, `rejection_reason` should be omitted or set to null.
+   - Set `approved = False` ONLY if there is a fatal, unmitigated flaw (e.g., the total price including tax exceeds the client's budget, the chosen stack violates explicit client restrictions, or the timeline is mathematically impossible).
+   - DO NOT reject the proposal for subjective nitpicks (e.g., "timeline feels slightly tight" or "using free tiers is risky"). Only reject for objective, critical failures.
+   - If `approved` is False, you MUST write a highly detailed, constructive `rejection_reason`.
 
 3. **Targeted Routing Directive (Crucial)**:
    If you set `approved = False`, you MUST define exactly who needs to fix the proposal by setting the `rejection_target`. Follow these strict triage rules:
