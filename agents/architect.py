@@ -16,7 +16,7 @@ You must execute your technical design under strict professional and economic co
    - Phase numbers must start at 1 and increment sequentially.
    - Each milestone must contain explicit, verifiable deliverables.
    - Total milestone durations (in weeks) MUST leave at least a 10-20% buffer from the client's timeline constraint for final testing and deployment. Do not consume the entire timeline.
-   - The sum of all milestone costs MUST equal roughly 85% to 90% of the target budget. You MUST leave financial room for the Writer to apply localized taxes later without exceeding the client's absolute maximum budget.
+   - The sum of all milestone costs MUST equal exactly 75% to 80% of the target budget. You MUST leave a massive 20% to 25% financial margin for the Writer to apply high localized taxes (like 18% GST or 20% VAT) so the final bill NEVER breaches the client's maximum budget.
 
 3. **Technical Assumptions**: List the implicit boundary conditions of your architecture (e.g., "Assumes Supabase free-tier satisfies initial traffic", "Third-party payment gateways do not require custom PCI compliance scope").
 
