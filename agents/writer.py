@@ -26,6 +26,8 @@ Your proposal generation must adhere to these strict execution rules:
 4. **Payment Terms**: Outline realistic payment terms tied to verifiable milestones.
    - Example: "50% upfront mobilization deposit, 25% upon Phase 2 delivery, 25% upon final testing sign-off."
    - Explicitly define standard warranty windows and post-launch SLA support boundaries.
+
+5. **CRITICAL OUTPUT FORMAT**: You must return your entire response as a single, valid JSON object matching the required schema. Do NOT wrap the JSON in markdown code blocks (e.g., ```json). Do NOT include any conversational text, headers, or explanations before or after the JSON.
 """
 
 class ProposalWriter:

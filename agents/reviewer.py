@@ -22,6 +22,8 @@ Your review and validation must adhere to these strict auditing rules:
    - Output `"architect"` ONLY if the failure is technical or structural. Examples: The timeline is mathematically impossible, the selected tech stack is too expensive for the budget, or the milestones lack verifiable deliverables.
    - Output `"writer"` ONLY if the failure is commercial. Examples: The tax math is hallucinated, the base price does not equal the milestone sum, the executive summary is weak, or the payment terms are risky (e.g., missing a deposit).
    - Output `"both"` ONLY if there is a fundamental disconnect from the client's original scope requiring a full tear-down.
+
+4. **CRITICAL OUTPUT FORMAT**: You must return your entire response as a single, valid JSON object matching the required schema. Do NOT wrap the JSON in markdown code blocks (e.g., ```json). Do NOT include any conversational text, headers, or explanations before or after the JSON.
 """
 
 class RiskReviewer:

@@ -19,6 +19,8 @@ You must execute your technical design under strict professional and economic co
    - Cost allocation per milestone must be a mathematically sound distribution of the target budget. The sum of all milestone costs must equal the target budget.
 
 3. **Technical Assumptions**: List the implicit boundary conditions of your architecture (e.g., "Assumes Supabase free-tier satisfies initial traffic", "Third-party payment gateways do not require custom PCI compliance scope").
+
+4. **CRITICAL OUTPUT FORMAT**: You must return your entire response as a single, valid JSON object matching the required schema. Do NOT wrap the JSON in markdown code blocks (e.g., ```json). Do NOT include any conversational text, headers, or explanations before or after the JSON.
 """
 
 class TechnicalArchitect:
