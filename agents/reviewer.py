@@ -63,6 +63,10 @@ Compare the proposed contract against the original requirements and technical pl
 
 --- 3. PROPOSED CONTRACT ---
 {proposal.model_dump_json(indent=2)}
+
+--- REQUIRED JSON SCHEMA ---
+You MUST return a JSON object that perfectly matches this exact schema structure:
+{RiskAssessment.model_json_schema()}
 """
         
         try:

@@ -50,7 +50,10 @@ class TechnicalArchitect:
 
         user_prompt_content = (
             f"Please design a technical architecture plan based on these verified requirements:\n\n"
-            f"{requirements.model_dump_json(indent=2)}"
+            f"{requirements.model_dump_json(indent=2)}\n\n"
+            f"--- REQUIRED JSON SCHEMA ---\n"
+            f"You MUST return a JSON object that perfectly matches this exact schema structure:\n"
+            f"{TechnicalPlan.model_json_schema()}"
         )
 
         if feedback:

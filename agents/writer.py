@@ -78,6 +78,10 @@ class ProposalWriter:
         The mathematically verified base price for this project is EXACTLY ${calculated_base_price}. 
         You must use this exact number as the base amount in your pricing breakdown. 
         Do not attempt to add up the milestones yourself. Do not recalculate the total.
+        
+        --- REQUIRED JSON SCHEMA ---
+        You MUST return a JSON object that perfectly matches this exact schema structure:
+        {Proposal.model_json_schema()}
         """
 
         if feedback:
