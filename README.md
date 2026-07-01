@@ -122,7 +122,7 @@ MAX_RETRIES=3
 
 Run the interactive CLI loop to start the multi-agent proposal generator:
 ```bash
-python main.py
+python3 main.py
 ```
 
 ### Prompting Examples
