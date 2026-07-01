@@ -25,7 +25,7 @@ graph TD
 ## Core Directory Layout
 
 ```
-freelance_proposal_team/
+agentic-proposal-orchestrator/
 ├── main.py                     # CLI Interactive REPL Entrypoint & Bootstrap Loader
 ├── supervisor.py               # Deterministic State Machine & Loop Router
 ├── core/
